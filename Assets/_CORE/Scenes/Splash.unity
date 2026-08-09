@@ -634,7 +634,7 @@ MonoBehaviour:
     levelsUnlocked: 1
     selectedAvatar: 0
     playerName: Player
-  totalLevels: 2
+  totalLevels: 7
 --- !u!1 &1631062761
 GameObject:
   m_ObjectHideFlags: 0

@@ -50,14 +50,10 @@ public class AudioManager : MonoBehaviour
 
     private void PlayClip(SFXClip clipType)
     {
-        if (sfxClips.TryGetValue(clipType, out AudioClip clip))
-        {
-            sfxSource.PlayOneShot(clip);
-        }
-        else
-        {
-            Debug.LogWarning($"Clip not found: {clipType}");
-        }
+        if (sfxSource == null || !sfxClips.TryGetValue(clipType, out AudioClip clip) || clip == null)
+            return;
+
+        sfxSource.PlayOneShot(clip);
     }
 
     public static void PlaySFX(SFXClip clip)

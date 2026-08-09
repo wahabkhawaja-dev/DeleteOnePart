@@ -1,84 +1,153 @@
-# Implementation Plan - Automated Level Generator Tool System
+# Level Generator Implementation Status
 
-This plan details the full design, architecture, and step-by-step implementation of an automated **Level Generator System** (`LevelGeneratorWindow.cs` & `LevelGeneratorCore.cs`) for the **Delete One Part** game. The tool enables creating complete, production-ready, playable level prefabs in `Assets/Resources/Levels/Level_{Index}.prefab` with minimal manual effort.
+This document describes the **implemented** level-generation workflow currently in the project, not the original proposal state.
 
-## User Review Required
+## What Was Built
 
-> [!IMPORTANT]
-> - **ScratchCard Automation**: Scratch cards require a `ScratchCardManager` and a child `ScratchCard` + `EraseProgress`. The generator will construct this nested structure programmatically or clone an asset template, binding the texture mask and assigning its `CardType` (`complete` vs `fail`).
-> - **Editor Window Location**: The new editor script will reside in `Assets/_CORE/Scripts/Editor/LevelGeneratorWindow.cs`.
+The project now includes a general-purpose Unity editor tool for creating **Delete One Part** levels:
 
-## Open Questions
+- **Editor Window**: `Tools -> Level Generator`
+- **Main Script**: `Assets/_CORE/Scripts/Editor/LevelGeneratorWindow.cs`
+- **Config Asset Type**: `Assets/_CORE/Scripts/Editor/LevelGeneratorConfig.cs`
 
-> [!IMPORTANT]
-> **1. Input Format & Interface Preference**
-> How would you like to feed level inputs into the generator?
-> - **Option A (Recommended)**: Interactive Unity Editor Window (`Tools -> Level Generator`) with GUI fields for dragging & dropping sprites, setting up scratch cards, descriptions, and positions.
-> - **Option B**: JSON/ScriptableObject configuration file (allows batch-generating 10+ levels at once from asset folders).
-> - **Option C**: Both (GUI Window with an option to Export/Import JSON presets).
+The tool is designed so a non-programmer can assemble a level from a config asset, preview it, and generate a playable prefab in `Assets/Resources/Levels/`.
 
-> [!QUESTION]
-> **2. Default Mask Texture Generation**
-> When a custom scratch mask sprite isn't provided for a scratch region, should the generator automatically synthesize a default soft-edge circular mask texture?
+## Current Tool Capabilities
 
-> [!QUESTION]
-> **3. Total Level Count Sync**
-> Should the generator automatically update the total level count in `SaveSystem` so new levels immediately become playable in game progression without manual script tweaks?
+### 1. Beginner-Friendly Workflow
 
-## Proposed Changes
+The editor window is organized into a simple top-to-bottom workflow:
 
-### Editor & Tooling System
+1. Choose or create a level config.
+2. Set the level number and task text.
+3. Add sprite layers that visually build the character or scene.
+4. Add any number of scratch cards.
+5. Mark scratch cards as either:
+   - **Checked**: solving scratch card
+   - **Unchecked**: fail/trap scratch card
+6. Preview the level before generating.
+7. Generate the final level prefab.
 
-#### [NEW] [LevelGeneratorWindow.cs](file:///d:/DeleteOnePart-main/Assets/_CORE/Scripts/Editor/LevelGeneratorWindow.cs)
-Creates a Unity `EditorWindow` accessible via `Tools -> Level Generator`.
-- **Level General Properties**:
-  - `levelNumber` (int, auto-calculated to next available level ID e.g. 3).
-  - `levelDescription` (string, e.g. "Save the cat", "Clean the face").
-  - `progressLimit` (float, default `0.85f`).
-  - `itemForHint` (SpriteRenderer reference or hint sprite target).
+### 2. General-Purpose Scratch Card Setup
 
-- **Visual Layer Settings**:
-  - `backgroundSprite` (Sprite).
-  - `startSprites` (List of initial sprites/objects active at level start).
-  - `completeSprites` (List of solution sprites/objects activated on level completion).
-  - `enableDefaultEffects` (bool, auto-attaches `Small check.prefab` and `Hapy_Emoji_Particles.prefab` to `objs_complete`).
+Each scratch card can now:
 
-- **Scratch Cards Configuration**:
-  - Reorderable List of Scratch Card Setup Items:
-    - `cardType` (`CardType.complete` or `CardType.fail`).
-    - `surfaceSprite` (Sprite to erase/scratch).
-    - `localPosition` (Vector3) & `localScale` (Vector3).
-    - `eraseProgressCutoff` (float).
+- Target any named sprite layer in the config
+- Be enabled or disabled
+- Count toward level completion or act as a fail region
+- Reuse the target sprite as the scratch surface
+- Override the scratch sprite if needed
+- Follow the target transform automatically or use a custom transform
+- Use a custom progress cutoff
 
-- **Generation Core Engine (`GenerateLevelPrefab`)**:
-  1. Instantiate Root `GameObject` named `Level_{levelNumber}`.
-  2. Attach `Level_Manager.cs`.
-  3. Construct Background & Graphic Containers (`Top`, `UpperBody`, `LowerBody`, etc.).
-  4. Instantiate and configure `ScratchCardManager` objects, setting renderers and bind shaders (`MaskShader`, `BrushShader`, `MaskProgressShader`).
-  5. Instantiate `Small check.prefab` and `Hapy_Emoji_Particles.prefab` as child elements.
-  6. Connect `objs_start`, `objs_complete`, and `levelData` arrays on `Level_Manager`.
-  7. Save asset to `Assets/Resources/Levels/Level_{levelNumber}.prefab` using `PrefabUtility.SaveAsPrefabAsset`.
-  8. Unload temporary stage objects cleanly.
+This makes the tool suitable for single-solution, multi-solution, and trap-heavy levels.
 
-## Detailed Workflow Diagram
+### 3. In-Window Preview
 
-```mermaid
-flowchart TD
-    A[Open Tools -> Level Generator] --> B[Configure Level Info & Description]
-    B --> C[Assign Start & Complete Sprites]
-    C --> D[Add Scratch Card Regions: Complete / Fail]
-    D --> E[Click 'Generate Level']
-    E --> F[Construct Root & Level_Manager]
-    F --> G[Build Graphic Hierarchy & State Arrays]
-    G --> H[Instantiate & Bind ScratchCardManager Masks]
-    H --> I[Attach Win Effects: Checkmark & Emoji Particles]
-    I --> J[Save Prefab to Assets/Resources/Levels/Level_N.prefab]
-```
+The tool now includes a preview panel with three modes:
 
-## Verification Plan
+- **Start**: shows the level at the beginning
+- **Solved**: shows the expected solved state
+- **Scratch Cards**: overlays the scratchable regions for quick setup validation
 
-### Automated / Unity Verification
-1. Compile script using `refresh_unity`.
-2. Open window or run test generation via `execute_code` MCP tool to generate `Level_3.prefab`.
-3. Inspect `Level_3.prefab` hierarchy using `manage_prefabs` action `get_hierarchy` to ensure structure matches `Level_1.prefab` and `Level_2.prefab`.
-4. Enter Play Mode starting from `Splash.unity` and verify seamless transition to `Level_3`.
+### 4. Import Existing Levels
+
+The tool can import an existing level prefab into a `LevelGeneratorConfig` asset so an older hand-built level can be reused or edited in the new workflow.
+
+### 5. Auto Wiring
+
+When generating a level, the tool automatically:
+
+- Creates the `Level_Manager`
+- Builds the configured hierarchy of sprite objects
+- Creates and configures `ScratchCardManager`, `ScratchCard`, and `EraseProgress`
+- Populates `levelData`
+- Populates `objs_start` and `objs_complete`
+- Assigns the hint target
+- Adds optional win effects:
+  - `Small check`
+  - `Hapy_Emoji_Particles`
+
+## Runtime Changes Completed
+
+### Level Progression Fix
+
+`Assets/_CORE/Scripts/Gameplay/Game_Manager.cs` was updated so progression is based on the **actual prefabs present in** `Resources/Levels`.
+
+Instead of assuming hardcoded level numbering, the game now:
+
+- Scans `Resources/Levels`
+- Sorts all prefabs named `Level_{N}`
+- Loads the saved level only if it exists
+- Falls back safely to the first valid level
+- Advances to the next real level in sequence
+- Wraps back to the first level after the final one
+
+This makes the campaign more robust when levels are renumbered or expanded.
+
+## Campaign Restructure Completed
+
+The playable campaign was reorganized and expanded.
+
+### New Campaign Order
+
+The project now has **7 playable levels**:
+
+1. `Level_1`: **Take off his shades**
+2. `Level_2`: **Remove the hat**
+3. `Level_3`: **Wipe off the mustache**
+4. `Level_4`: **Pull off the tie**
+5. `Level_5`: **Pop the balloon**
+6. `Level_6`: **Make the flower happy**  
+   This is the old original `Level_2`.
+7. `Level_7`: **Shave me!**  
+   This is the old original `Level_1`.
+
+### Content Generated
+
+New generated sprite packs were created for:
+
+- `Assets/_CORE/Sprites/Levels/Level 1`
+- `Assets/_CORE/Sprites/Levels/Level 2`
+- `Assets/_CORE/Sprites/Levels/Level 3`
+- `Assets/_CORE/Sprites/Levels/Level 4`
+- `Assets/_CORE/Sprites/Levels/Level 5`
+
+Matching config assets were created for:
+
+- `Assets/_CORE/LevelConfigs/Level1Config.asset`
+- `Assets/_CORE/LevelConfigs/Level2Config.asset`
+- `Assets/_CORE/LevelConfigs/Level3Config.asset`
+- `Assets/_CORE/LevelConfigs/Level4Config.asset`
+- `Assets/_CORE/LevelConfigs/Level5Config.asset`
+- `Assets/_CORE/LevelConfigs/Level7Config.asset`
+
+The old level sprite folders were moved forward with the level renumbering:
+
+- old `Level 2` assets -> `Level 6`
+- old `Level 3` assets -> `Level 7`
+
+## Files Most Important To This System
+
+- `Assets/_CORE/Scripts/Editor/LevelGeneratorWindow.cs`
+- `Assets/_CORE/Scripts/Editor/LevelGeneratorConfig.cs`
+- `Assets/_CORE/Scripts/Gameplay/Game_Manager.cs`
+- `Assets/_CORE/Scripts/Gameplay/Level_Manager.cs`
+- `Assets/Resources/Levels/`
+- `Assets/_CORE/LevelConfigs/`
+- `Assets/_CORE/Sprites/Levels/`
+
+## Recommended Unity Verification
+
+The code and assets were updated in the repository, but Unity-side verification should still be performed:
+
+1. Open Unity and let the project fully reimport.
+2. Open `Tools -> Level Generator`.
+3. Load `Level1Config`, `Level2Config`, and `Level7Config` to confirm previews and scratch-card setup render correctly.
+4. Open the generated prefabs in `Assets/Resources/Levels/`.
+5. Run the game from `Splash.unity`.
+6. Play through levels `1 -> 7` and confirm progression loops correctly.
+
+## Summary
+
+This project is no longer at the planning stage for level automation. A functioning general-purpose level generator now exists, the campaign structure has been expanded to seven levels, and runtime progression has been updated to support that structure safely.

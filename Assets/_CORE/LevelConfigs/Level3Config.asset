@@ -1,0 +1,367 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21baa7890f071d47bf6041411020d7e, type: 3}
+  m_Name: Level3Config
+  m_EditorClassIdentifier: 
+  levelNumber: 3
+  levelDescription: Wipe off the mustache
+  progressLimit: 0.85
+  spriteObjects:
+  - name: Cookie
+    parentName: 
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 2.05, y: -3.38, z: 4.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.74, y: 0.74, z: 0.74}
+    sortingOrder: -13
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Top
+    parentName: 
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0, y: 0, z: 0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Parent
+    parentName: Top
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.0, y: 0.0, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Face_Bg
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: 821a494da019afb9e2e379ae1f2dca5a, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.42, y: 1.78, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: -10
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Eye_Brow_Left
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: a56ceea95a44241b59827fb7380f65b0, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.14, y: 2.66, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.68, y: 0.68, z: 0.68}
+    sortingOrder: -8
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Eye_Brow_Right
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: a56ceea95a44241b59827fb7380f65b0, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.6, y: 2.66, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.68, y: 0.68, z: 0.68}
+    sortingOrder: -8
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Eye_Left
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: 507b1a7c1a57dde899e07337eadfe3d8, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.01, y: 2.08, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.66, y: 0.66, z: 0.66}
+    sortingOrder: -9
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: EyeBall_Left
+    parentName: Eye_Left
+    sprite: {fileID: 21300000, guid: 6a11ff8af61cfdc40d7b38be9f4838c4, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.0, y: 0.0, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.92, y: 0.92, z: 0.92}
+    sortingOrder: -8
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Eye_Right
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: 507b1a7c1a57dde899e07337eadfe3d8, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.57, y: 2.08, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.66, y: 0.66, z: 0.66}
+    sortingOrder: -9
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: EyeBall_Right
+    parentName: Eye_Right
+    sprite: {fileID: 21300000, guid: 6a11ff8af61cfdc40d7b38be9f4838c4, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.0, y: 0.0, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.92, y: 0.92, z: 0.92}
+    sortingOrder: -8
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Lips_Sad
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: cf5849a49e00d313120f0316c3bf0701, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.31, y: 0.68, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.68, y: 0.68, z: 0.68}
+    sortingOrder: -7
+    winBehavior: 1
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Lips_Happy
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: c9f2ba34d0d7195f96cc07d5d38bbda8, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.31, y: 0.68, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.68, y: 0.68, z: 0.68}
+    sortingOrder: -7
+    winBehavior: 2
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Nose
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: 9b02f48848257752a896de9b75102740, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.22, y: 1.54, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.82, y: 0.82, z: 0.82}
+    sortingOrder: -6
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Mustache
+    parentName: Parent
+    sprite: {fileID: 21300000, guid: 9f8f8b3af1113abd7124565ca0ff9a47, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.3, y: 1.18, z: 6.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.5, y: 0.5, z: 0.5}
+    sortingOrder: -8
+    winBehavior: 0
+    isHintTarget: 1
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: UpperBody
+    parentName: 
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.0, y: 0.0, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Body
+    parentName: UpperBody
+    sprite: {fileID: 21300000, guid: dfc03ee8e8e8a2f342b9884a555ccfb2, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.42, y: -1.3, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: -11
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: LeftHand_Pivot
+    parentName: UpperBody
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -1.02, y: -1.22, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: LeftHand
+    parentName: LeftHand_Pivot
+    sprite: {fileID: 21300000, guid: d890a3ec7d57efc4e0829ee1a2094079, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.32, y: -0.38, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.82, y: 0.82, z: 0.82}
+    sortingOrder: -12
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: RIghtHand_Pivot
+    parentName: UpperBody
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 1.16, y: -1.22, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: LeftHand_2
+    parentName: RIghtHand_Pivot
+    sprite: {fileID: 21300000, guid: 78baaea56eaf9e09c0af5cf5b48f0973, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.32, y: -0.38, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 0.82, y: 0.82, z: 0.82}
+    sortingOrder: -12
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: LowerBody
+    parentName: 
+    sprite: {fileID: 0}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.0, y: 0.0, z: 0.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: 0
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Leg_Left
+    parentName: LowerBody
+    sprite: {fileID: 21300000, guid: f012ee1f3ec0fd012acfe3143e5948f2, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.66, y: -4.08, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: -12
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  - name: Leg_Right
+    parentName: LowerBody
+    sprite: {fileID: 21300000, guid: f012ee1f3ec0fd012acfe3143e5948f2, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 1.48, y: -4.08, z: 5.0}
+    eulerAngles: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0, y: 1.0, z: 1.0}
+    sortingOrder: -12
+    winBehavior: 0
+    isHintTarget: 0
+    animController: {fileID: 0}
+    animControllerTiming: 0
+    hasDOTween: 0
+    doTweenTiming: 0
+  scratchRegions:
+  - name: ScratchCard
+    enabled: 1
+    countsTowardWin: 1
+    targetObjectName: Mustache
+    useTargetSpriteAsScratch: 1
+    scratchSprite: {fileID: 0}
+    spriteHasAlpha: 1
+    followTargetTransform: 1
+    position: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    cutoffValue: 0.33
+  - name: ScratchCard2
+    enabled: 1
+    countsTowardWin: 0
+    targetObjectName: Cookie
+    useTargetSpriteAsScratch: 1
+    scratchSprite: {fileID: 0}
+    spriteHasAlpha: 1
+    followTargetTransform: 1
+    position: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    cutoffValue: 0.33
+  includeCheckmark: 1
+  checkmarkPosition: {x: -2.28, y: 3.84, z: 0}
+  includeEmojiParticles: 1
+  emojiPosition: {x: 1.15, y: 3.66, z: -0.14}

@@ -65,8 +65,10 @@ public class UI_Manager : MonoBehaviour
         if (isLvlCompleted)
             return;
 
-        comp_particles.Play();
-        gameplay_canvas.enabled = false;
+        if (comp_particles != null)
+            comp_particles.Play();
+        if (gameplay_canvas != null)
+            gameplay_canvas.enabled = false;
         AudioManager.PlaySFX(SFXClip.level_win);
         HideEraser();
 
@@ -83,13 +85,19 @@ public class UI_Manager : MonoBehaviour
 
 
                     if (complete_canvas != null)
-                        complete_canvas.enabled = true;
+                    {
+                        ShowCompleteCanvas();
+                    }
                 }
                 else
                 {
                     Debug.LogError("CompleteCanvas prefab not found in Resources/UI/");
                 }
             });
+        }
+        else
+        {
+            DOVirtual.DelayedCall(0.05f, ShowCompleteCanvas);
         }
 
 
@@ -139,6 +147,21 @@ public class UI_Manager : MonoBehaviour
     {
         Game_Manager.instance.eraser_Controller.spriteRenderer.gameObject.SetActive(false);
     }
+
+    void ShowCompleteCanvas()
+    {
+        if (complete_canvas == null)
+            return;
+
+        complete_canvas.enabled = true;
+
+        RectTransform rectTransform = complete_canvas.GetComponent<RectTransform>();
+        if (rectTransform != null)
+        {
+            rectTransform.localScale = Vector3.one;
+        }
+    }
+
     public void Next()
     {
         AudioManager.PlaySFX(SFXClip.button_click);
