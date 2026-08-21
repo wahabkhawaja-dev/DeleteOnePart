@@ -16,6 +16,13 @@ public struct LevelData
 {
     public ScratchCardManager ScratchCardManager;
     public CardType CardType;
+
+    // Cards sharing a non-empty groupId are one logical thing (a pair of eyebrows, the
+    // two lenses of a pair of shades). They are evaluated together, so erasing half of
+    // a group no longer counts as erasing the whole thing.
+    // Empty means "this card is its own group", which is how every pre-grouping level
+    // deserializes - so old prefabs behave exactly as they always did.
+    public string groupId;
 }
 
 [Serializable]
@@ -35,7 +42,7 @@ public class Level_Manager : MonoBehaviour
     public LevelData[] levelData;
     [Space()]
     [Header("Hint")]
-    [SerializeField] SpriteRenderer itemForHint;
+    public SpriteRenderer itemForHint;
     bool hintEnable;
 
     [Space]
@@ -46,7 +53,7 @@ public class Level_Manager : MonoBehaviour
     public AnimationData s_ainmItems; // Start animation items
     public AnimationData c_ainmItems; // Complete animation items
     [Space]
-    [SerializeField] float progressLimit = 0.85f;
+    public float progressLimit = 0.85f;
 
     bool isCompleted;
 
@@ -98,23 +105,19 @@ public class Level_Manager : MonoBehaviour
             scratchObj.ScratchCardManager.Card.IsScratching = false;
         }
 
+        // Evaluate once per release rather than per card, so a multi-part solver is
+        // judged as a whole and StepCompleted can never fire twice.
+        string solvedGroup = isFailScratched() ? null : FindSolvedGroup();
+
         foreach (var scratchObj in levelData)
         {
-            if (scratchObj.CardType == CardType.complete)
+            bool isWinningCard = solvedGroup != null
+                                 && scratchObj.CardType == CardType.complete
+                                 && GroupKeyOf(scratchObj) == solvedGroup;
+
+            if (isWinningCard)
             {
-                if (scratchObj.ScratchCardManager.Progress.GiveProgress() > progressLimit && !isFailScratched())
-                {
-                    StepCompleted();
-                    scratchObj.ScratchCardManager.Card.FillInstantly();
-                }
-                else
-                {
-                    DOVirtual.DelayedCall(0.05f, () =>
-                    {
-                        scratchObj.ScratchCardManager.Card.Clear();
-                        scratchObj.ScratchCardManager.Card.ClearInstantly();
-                    });
-                }
+                scratchObj.ScratchCardManager.Card.FillInstantly();
             }
             else
             {
@@ -126,12 +129,89 @@ public class Level_Manager : MonoBehaviour
             }
         }
 
+        if (solvedGroup != null)
+        {
+            StepCompleted();
+        }
+
         if (hintEnable && !isCompleted)
         {
             PlayHintAnim(true); // Restart hint animation
         }
     }
 
+    // Ungrouped cards each get a unique key so they stay independent.
+    string GroupKeyOf(LevelData data)
+    {
+        if (!string.IsNullOrEmpty(data.groupId))
+        {
+            return data.groupId;
+        }
+
+        return "#" + data.ScratchCardManager.GetInstanceID();
+    }
+
+    // Reads live progress off the GPU, then defers to the pure scoring rule below.
+    string FindSolvedGroup()
+    {
+        var keys = new System.Collections.Generic.List<string>();
+        var progress = new System.Collections.Generic.List<float>();
+
+        foreach (var scratchObj in levelData)
+        {
+            if (scratchObj.CardType != CardType.complete)
+            {
+                continue;
+            }
+
+            keys.Add(GroupKeyOf(scratchObj));
+            progress.Add(scratchObj.ScratchCardManager.Progress.GiveProgress());
+        }
+
+        return PickSolvedGroup(keys, progress, progressLimit);
+    }
+
+    /// <summary>
+    /// A solver group is solved when its AVERAGE progress clears the limit, so every
+    /// part has to be erased - erasing one of two eyebrows must not win the level.
+    /// Single-card groups reduce to the original "progress > limit" rule exactly.
+    /// Pure function, no Unity state, so it can be checked without entering Play Mode.
+    /// </summary>
+    public static string PickSolvedGroup(
+        System.Collections.Generic.IList<string> keys,
+        System.Collections.Generic.IList<float> progress,
+        float limit)
+    {
+        var totals = new System.Collections.Generic.Dictionary<string, float>();
+        var counts = new System.Collections.Generic.Dictionary<string, int>();
+        var order = new System.Collections.Generic.List<string>();
+
+        for (int i = 0; i < keys.Count; i++)
+        {
+            string key = keys[i];
+            if (!totals.ContainsKey(key))
+            {
+                order.Add(key);
+            }
+
+            totals.TryGetValue(key, out float total);
+            counts.TryGetValue(key, out int count);
+            totals[key] = total + progress[i];
+            counts[key] = count + 1;
+        }
+
+        foreach (string key in order)
+        {
+            if (totals[key] / counts[key] > limit)
+            {
+                return key;
+            }
+        }
+
+        return null;
+    }
+
+    // Any scratched fail card fails the attempt, grouped or not.
     bool isFailScratched()
     {
         foreach (var scratchObj in levelData)
